@@ -275,24 +275,6 @@ u64 GetSmallestComponentIdInMask(ECS* _ecs, u64 _requiredMask) {
     return bestComponentId;
 }
 
-void ForEachEntityWithComponents(
-    ECS* _ecs,
-    u64 _requiredMask,
-    EntityIterFunc _iterFunc,
-    void* _userData
-) {
-    if (_ecs == NULL || _iterFunc == NULL)
-        return;
-
-    u32 entityCount = vec_count(&_ecs->mask);
-    for (u32 entityId = 0; entityId < entityCount; entityId++) {
-        u64 entityMask = _ecs->mask[entityId];
-        if ((entityMask & _requiredMask) == _requiredMask) {
-            _iterFunc(_ecs, entityId, _userData);
-        }
-    }
-}
-
 void QueryEntitiesWithComponents(ECS* _ecs, u64 _requiredMask, u32** _outEntities) {
     if (_ecs == NULL || _outEntities == NULL || *_outEntities == NULL)
         return;
